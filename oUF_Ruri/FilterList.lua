@@ -178,6 +178,7 @@ C.RaidBlackList = {
 	[1254550] = true, -- 秘法活化 / Arcane Empowerment
 }
 
+-- MAINLINE 隊框／團框增益白名單。
 C.RaidWhiteList = {
 
     [58984] = true,      -- [輔助] 影遁 / Shadowmeld
@@ -414,4 +415,117 @@ C.RaidWhiteList = {
     [202164] = true,     -- [輔助] 昂首闊步 / Bounding Stride
     [1244157] = true,    -- [輔助] 刺耳怒吼 / Piercing Howl
 
+}
+
+-- Forever 隊框／團框增益白名單；來源為 Hankk／EllesmereUI 的 Forever 清單，保留各等級 ID。
+C.RaidWhiteList_Forever = {
+    -- Druid / 德魯伊
+
+    [22812] = true,     -- [個人] 樹皮術 / Barkskin
+    [22842] = true,     -- [個人] 狂暴恢復1 / Frenzied Regeneration 1
+    [22845] = true,     -- [個人] 狂暴恢復2 / Frenzied Regeneration 2
+    [740] = true,       -- [團隊] 寧靜1 / Tranquility 1
+    [8918] = true,      -- [團隊] 寧靜2 / Tranquility 2
+    [9862] = true,      -- [團隊] 寧靜3 / Tranquility 3
+    [9863] = true,      -- [團隊] 寧靜4 / Tranquility 4
+    [29166] = true,     -- [輔助] 啟動 / Innervate
+    [1850] = true,      -- [輔助] 突進1 / Dash 1
+    [9821] = true,      -- [輔助] 突進2 / Dash 2
+    [783] = true,       -- [輔助] 旅行形態 / Travel Form
+    [5215] = true,      -- [輔助] 潛行1 / Prowl 1
+    [6783] = true,      -- [輔助] 潛行2 / Prowl 2
+    [9913] = true,      -- [輔助] 潛行3 / Prowl 3
+
+    -- Hunter / 獵人
+
+    [19263] = true,     -- [個人] 威懾 / Deterrence
+    [5118] = true,      -- [輔助] 獵豹守護 / Aspect of the Cheetah
+    [13159] = true,     -- [輔助] 豹群守護 / Aspect of the Pack
+    [5384] = true,      -- [輔助] 假死 / Feign Death
+
+    -- Mage / 法師
+
+    [11958] = true,     -- [個人] 寒冰屏障 / Ice Block
+    [11426] = true,     -- [個人] 寒冰護體1 / Ice Barrier 1
+    [13031] = true,     -- [個人] 寒冰護體2 / Ice Barrier 2
+    [13032] = true,     -- [個人] 寒冰護體3 / Ice Barrier 3
+    [13033] = true,     -- [個人] 寒冰護體4 / Ice Barrier 4
+    [1463] = true,      -- [個人] 法力護盾1 / Mana Shield 1
+    [8494] = true,      -- [個人] 法力護盾2 / Mana Shield 2
+    [8495] = true,      -- [個人] 法力護盾3 / Mana Shield 3
+    [10191] = true,     -- [個人] 法力護盾4 / Mana Shield 4
+    [10192] = true,     -- [個人] 法力護盾5 / Mana Shield 5
+    [10193] = true,     -- [個人] 法力護盾6 / Mana Shield 6
+    [130] = true,       -- [輔助] 緩落術 / Slow Fall
+    [1008] = true,      -- [輔助] 魔法增效1 / Amplify Magic 1
+    [8455] = true,      -- [輔助] 魔法增效2 / Amplify Magic 2
+    [10169] = true,     -- [輔助] 魔法增效3 / Amplify Magic 3
+    [10170] = true,     -- [輔助] 魔法增效4 / Amplify Magic 4
+    [604] = true,       -- [輔助] 魔法抑制1 / Dampen Magic 1
+    [8450] = true,      -- [輔助] 魔法抑制2 / Dampen Magic 2
+    [8451] = true,      -- [輔助] 魔法抑制3 / Dampen Magic 3
+    [10173] = true,     -- [輔助] 魔法抑制4 / Dampen Magic 4
+    [10174] = true,     -- [輔助] 魔法抑制5 / Dampen Magic 5
+
+    -- Paladin / 聖騎士
+
+    [642] = true,       -- [個人] 聖盾術1 / Divine Shield 1
+    [1020] = true,      -- [個人] 聖盾術2 / Divine Shield 2
+    [498] = true,       -- [個人] 聖佑術1 / Divine Protection 1
+    [5573] = true,      -- [個人] 聖佑術2 / Divine Protection 2
+    [1022] = true,      -- [輔助] 保護祝福1 / Blessing of Protection 1
+    [5599] = true,      -- [輔助] 保護祝福2 / Blessing of Protection 2
+    [10278] = true,     -- [輔助] 保護祝福3 / Blessing of Protection 3
+    [6940] = true,      -- [輔助] 犧牲祝福1 / Blessing of Sacrifice 1
+    [20729] = true,     -- [輔助] 犧牲祝福2 / Blessing of Sacrifice 2
+    [1044] = true,      -- [輔助] 自由祝福 / Blessing of Freedom
+
+    -- Priest / 牧師
+
+    [586] = true,       -- [個人] 漸隱術1 / Fade 1
+    [9578] = true,      -- [個人] 漸隱術2 / Fade 2
+    [9579] = true,      -- [個人] 漸隱術3 / Fade 3
+    [9592] = true,      -- [個人] 漸隱術4 / Fade 4
+    [10941] = true,     -- [個人] 漸隱術5 / Fade 5
+    [10942] = true,     -- [個人] 漸隱術6 / Fade 6
+    [27827] = true,     -- [個人] 救贖之靈 / Spirit of Redemption
+    [10060] = true,     -- [輔助] 注入能量 / Power Infusion
+    [6346] = true,      -- [輔助] 防護恐懼結界 / Fear Ward
+    [1706] = true,      -- [輔助] 漂浮術 / Levitate
+
+    -- Rogue / 盜賊
+
+    [5277] = true,      -- [個人] 閃避 / Evasion
+    [1856] = true,      -- [個人] 消失1 / Vanish 1
+    [11327] = true,     -- [個人] 消失1（光環）/ Vanish 1 (aura)
+    [1857] = true,      -- [個人] 消失2 / Vanish 2
+    [11329] = true,     -- [個人] 消失2（光環）/ Vanish 2 (aura)
+    [2983] = true,      -- [輔助] 疾跑1 / Sprint 1
+    [8696] = true,      -- [輔助] 疾跑2 / Sprint 2
+    [11305] = true,     -- [輔助] 疾跑3 / Sprint 3
+    [1784] = true,      -- [輔助] 潛行1 / Stealth 1
+    [1785] = true,      -- [輔助] 潛行2 / Stealth 2
+    [1786] = true,      -- [輔助] 潛行3 / Stealth 3
+    [1787] = true,      -- [輔助] 潛行4 / Stealth 4
+
+    -- Shaman / 薩滿
+
+    [2645] = true,      -- [輔助] 鬼魂之狼 / Ghost Wolf
+    [546] = true,       -- [輔助] 水上行走 / Water Walking
+    [131] = true,       -- [輔助] 水下呼吸 / Water Breathing
+
+    -- Warlock / 術士
+
+    [6229] = true,      -- [個人] 暗影防護結界1 / Shadow Ward 1
+    [11739] = true,     -- [個人] 暗影防護結界2 / Shadow Ward 2
+    [11740] = true,     -- [個人] 暗影防護結界3 / Shadow Ward 3
+    [28610] = true,     -- [個人] 暗影防護結界4 / Shadow Ward 4
+    [5697] = true,      -- [輔助] 無盡呼吸 / Unending Breath
+
+    -- Warrior / 戰士
+
+    [871] = true,       -- [個人] 盾牆 / Shield Wall
+    [12975] = true,     -- [個人] 破釜沉舟 / Last Stand
+    [12976] = true,     -- [個人] 破釜沉舟（相關 ID）/ Last Stand (related ID)
+    [20230] = true,     -- [個人] 反擊風暴 / Retaliation
 }

@@ -155,11 +155,11 @@ local ARENA_DEBUFF_GROUPS = {
 	},
 }
 
--- 團隊小隊增益：共用法術白名單。
+-- 團隊小隊增益：依客戶端選取共用法術白名單。
 local RAID_BUFF_GROUP = {
 	filter = "HELPFUL",
 	candidateFilters = {
-		includeSpellIDs = C.RaidWhiteList,
+		includeSpellIDs = (G.isForever and C.RaidWhiteList_Forever) or C.RaidWhiteList,
 	},
 	maxFrameCount = 4,
 }
