@@ -13,6 +13,8 @@ local F, G = ns[2], ns[3]
 
 	G.addon = "oUF_Ruri_"
 	G.myClass = select(2, UnitClass("player"))
+	G.isMainline = (WOW_PROJECT_ID == WOW_PROJECT_MAINLINE)
+	G.isForever = (WOW_PROJECT_ID == WOW_PROJECT_CAMELOT)
 
 	G.MediaFolder = "Interface\\AddOns\\oUF_Ruri\\Media\\"
 
@@ -90,7 +92,7 @@ local MediaFolder = G.MediaFolder
 					options = {
 						{ type = "toggle", key = "PlayerDebuffs", label = "PlayerDebuffs", default = true },
 						{ type = "toggle", key = "Totems", label = "Totems", default = false, tooltip = "TotemsTip" },
-						{ type = "toggle", key = "TankResource", label = "TankResource", default = false, tooltip = "TankResourceTip" },
+						{ type = "toggle", key = "TankResource", label = "TankResource", default = false, tooltip = "TankResourceTip", projectID = WOW_PROJECT_MAINLINE },
 						{ type = "toggle", key = "Fade", label = "Fade", default = true, tooltip = "FadeTip" },
 					},
 				},
@@ -164,14 +166,14 @@ local MediaFolder = G.MediaFolder
 
 	F.GUIOptionMap = {}
 
+	-- 先移除其他客戶端專用選項，讓 GUI、執行快照與舊存檔清理共用同一份 schema。
 	for _, group in ipairs(F.GUIOptionGroups) do
-		if group.options then
-			for _, option in ipairs(group.options) do
-				F.GUIOptionMap[option.key] = option
-			end
-		else
-			for _, section in ipairs(group.sections) do
-				for _, option in ipairs(section.options) do
+		for _, section in ipairs(group.sections or {group}) do
+			for index = #section.options, 1, -1 do
+				local option = section.options[index]
+				if option.projectID and option.projectID ~= WOW_PROJECT_ID then
+					table.remove(section.options, index)
+				else
 					F.GUIOptionMap[option.key] = option
 				end
 			end

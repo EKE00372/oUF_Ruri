@@ -1,8 +1,9 @@
-## Interface: 120105, 120107
+## Interface: 120105, 120107, 16001
 ## Title: oUF_|cff00ffffRuri|r
 ## Version: R6.3
 ## Author: EK (Linodas@Illidan-US)
 ## Notes: Unitframes with nameplates.
+## AllowLoadGameType: standard, camelot
 ## X-oUF: oUF_Ruri
 ## SavedVariables: RuriDB
 ## X-Credits: Siweia, Paopao, Dawn, HopeASD, Rhythm, zork, Peterdox
