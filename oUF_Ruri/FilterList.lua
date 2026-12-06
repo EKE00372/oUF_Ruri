@@ -192,6 +192,7 @@ C.RaidWhiteList = {
     [55233] = true,      -- [個人] 血族之裔 / Vampiric Blood
     -- [101568] = true,  -- [個人] 黑暗救贖 / Dark Succor
     [145629] = true,     -- [團隊] 反魔法力場 / Anti-Magic Zone
+    -- [51052] = true,   -- [團隊] 反魔法力場 / Anti-Magic Zone（區域觸發，增益為 145629）
     [48265] = true,      -- [輔助] 死神逼近 / Death's Advance
     [212552] = true,     -- [輔助] 闇境靈行 / Wraith Walk
     [444347] = true,     -- [輔助] 死亡戰騎 / Death Charge
@@ -202,11 +203,13 @@ C.RaidWhiteList = {
     -- [442715] = true,  -- [個人] 刃禦 / Blade Ward
     [212800] = true,     -- [個人] 殘影 / Blur
     -- [1266616] = true, -- [個人] 惡魔靜默 / Demon Muzzle
+    -- [394933] = true,  -- [個人] 惡魔靜默 / Demon Muzzle（敵方減益，自身減傷為 1266616）
     -- [427912] = true,  -- [個人] 獻祭光環 / Immolation Aura
     -- [258920] = true,  -- [個人] 獻祭光環 / Immolation Aura
     [187827] = true,     -- [個人] 惡魔化身 / Metamorphosis
     [207771] = true,     -- [個人] 熾炎烙印 / Fiery Brand
     [209426] = true,     -- [團隊] 黑暗 / Darkness
+    -- [196718] = true,  -- [團隊] 黑暗 / Darkness（區域施法，增益為 209426）
 
     -- Druid
 
@@ -218,6 +221,8 @@ C.RaidWhiteList = {
     [1261872] = true,    -- [個人] 野性之心 / Heart of the Wild
     [102558] = true,     -- [個人] 化身：厄索克守護者 / Incarnation: Guardian of Ursoc
     [740] = true,        -- [團隊] 寧靜 / Tranquility
+    -- [157982] = true,  -- [團隊] 寧靜 / Tranquility（治療效果，玩家光環為 740）
+    -- [1264623] = true, -- [團隊] 寧靜 / Tranquility（樹妖 NPC 版本，玩家光環為 740）
     [117679] = true,     -- [團隊] 化身：生命之樹 / Incarnation: Tree of Life
     [102342] = true,     -- [輔助] 鐵樹皮術 / Ironbark
     [1850] = true,       -- [輔助] 突進 / Dash
@@ -236,6 +241,7 @@ C.RaidWhiteList = {
     [363916] = true,     -- [個人] 黑曜鱗片 / Obsidian Scales
     [374349] = true,     -- [個人] 再生烈焰 / Renewing Blaze
     -- [359816] = true,  -- [團隊] 夢境飛翔 / Dream Flight
+    -- [362361] = true,  -- [團隊] 夢境飛翔 / Dream Flight（內部轉交法術，對應 359816）
     [363534] = true,     -- [團隊] 時光倒轉 / Rewind
     [374227] = true,     -- [團隊] 輕風 / Zephyr
     [357170] = true,     -- [輔助] 時間擴張 / Time Dilation
@@ -258,6 +264,8 @@ C.RaidWhiteList = {
     [375258] = true,     -- [輔助] 時間螺旋 / Time Spiral
     [406732] = true,     -- [輔助] 空間悖論 / Spatial Paradox
     [406789] = true,     -- [輔助] 空間悖論 / Spatial Paradox
+    -- [390386] = true,  -- [輔助] 守護巨龍之怒 / Fury of the Aspects
+    -- [408233] = true,  -- [輔助] 賦予龍隊石 / Bestow Weyrnstone（施法 ID，隊友增益為 410318）
 
     -- Hunter
 
@@ -275,6 +283,11 @@ C.RaidWhiteList = {
     [1224810] = true,    -- [輔助] 主人的呼喚 / Master's Call
     [54216] = true,      -- [輔助] 主人的呼喚 / Master's Call
     [62305] = true,      -- [輔助] 主人的呼喚 / Master's Call
+    -- [61684] = true,   -- [輔助] 突進 / Dash（獵人寵物技能，Elleui 列於德魯伊 1850 的 alts）
+    -- [90328] = true,   -- [輔助] 幽魂步伐 / Spirit Walk（獵人靈獸潛行，Elleui 列於薩滿 58875 的 alts）
+    -- [264667] = true,  -- [輔助] 野性之怒 / Primal Rage
+    -- [357650] = true,  -- [輔助] 野性之怒 / Primal Rage（Elleui 264667 的 alt）
+    -- [466904] = true,  -- [輔助] 追獵者尖嘯 / Harrier's Cry
 
     -- Mage
 
@@ -294,11 +307,13 @@ C.RaidWhiteList = {
     [32612] = true,      -- [輔助] 隱形術（完全隱形）/ Invisibility
     [110960] = true,     -- [輔助] 強效隱形 / Greater Invisibility
     [382294] = true,     -- [輔助] 迅捷咒術 / Incantation of Swiftness
+    -- [80353] = true,   -- [輔助] 時間扭曲 / Time Warp
 
     -- Monk
 
     [122783] = true,     -- [個人] 祛魔訣 / Diffuse Magic
     [120954] = true,     -- [個人] 石形絕釀 / Fortifying Brew
+    -- [115203] = true,  -- [個人] 石形絕釀 / Fortifying Brew（施法 ID，增益為 120954）
     [125174] = true,     -- [個人] 乾坤挪移 / Touch of Karma
     [132578] = true,     -- [個人] 召喚玄牛怒兆 / Invoke Niuzao, the Black Ox
     [322507] = true,     -- [個人] 天尊絕釀 / Celestial Brew
@@ -307,6 +322,7 @@ C.RaidWhiteList = {
     [116849] = true,     -- [輔助] 氣繭護體 / Life Cocoon
     -- [119085] = true,  -- [輔助] 真氣飛龍穿 / Chi Torpedo
     -- [443569] = true,  -- [輔助] 赤吉迅捷 / Chi-Ji's Swiftness
+    -- [101545] = true,  -- [輔助] 翔龍腳 / Flying Serpent Kick（技能本體，No Aura Icon）
     [116841] = true,     -- [輔助] 猛虎出閘 / Tiger's Lust
     -- [394112] = true,  -- [輔助] 逃離現實 / Escape from Reality
     -- [449609] = true,  -- [輔助] 身輕如燕 / Lighter Than Air
@@ -323,6 +339,7 @@ C.RaidWhiteList = {
     [31821] = true,      -- [團隊] 精通光環 / Aura Mastery
     [317929] = true,     -- [團隊] 精通光環 / Aura Mastery
     [1022] = true,       -- [輔助] 保護祝福 / Blessing of Protection
+    -- [1309794] = true, -- [輔助] 保護祝福 / Blessing of Protection（NPC 版本，玩家增益為 1022）
     [6940] = true,       -- [輔助] 犧牲祝福 / Blessing of Sacrifice
     [204018] = true,     -- [輔助] 抗咒祝福 / Blessing of Spellwarding
     [387804] = true,     -- [輔助] 保護迴響 / Echoing Protection
@@ -339,11 +356,17 @@ C.RaidWhiteList = {
     -- [294133] = true,  -- [輔助] 神性戰馬 / Divine Steed
     -- [221887] = true,  -- [輔助] 神性戰馬 / Divine Steed
     -- [453804] = true,  -- [輔助] 神性戰馬 / Divine Steed
+    -- [1253723] = true, -- [輔助] 神性戰馬 / Divine Steed（劇情 NPC 版本）
+    -- [1253874] = true, -- [輔助] 神性戰馬 / Divine Steed（劇情 NPC 版本）
+    -- [1253881] = true, -- [輔助] 神性戰馬 / Divine Steed（劇情 NPC 版本）
+    -- [1272854] = true, -- [輔助] 神性戰馬 / Divine Steed（劇情 NPC 版本）
     [1044] = true,       -- [輔助] 自由祝福 / Blessing of Freedom
+    -- [299256] = true,  -- [輔助] 自由祝福 / Blessing of Freedom（NPC 版本，玩家增益為 1044）
 
     -- Priest
 
     -- [114214] = true,  -- [個人] 天使之壁 / Angelic Bulwark
+    -- [114216] = true,  -- [個人] 天使之壁 / Angelic Bulwark（觸發後鎖定減益，護盾為 114214）
     [19236] = true,      -- [個人] 絕望禱言 / Desperate Prayer
     [47585] = true,      -- [個人] 影散 / Dispersion
     [586] = true,        -- [個人] 漸隱術 / Fade
@@ -355,6 +378,7 @@ C.RaidWhiteList = {
     [64843] = true,      -- [團隊] 神聖禮頌 / Divine Hymn
     [64844] = true,      -- [團隊] 神聖禮頌 / Divine Hymn
     [81782] = true,      -- [團隊] 真言術：壁 / Power Word: Barrier
+    -- [62618] = true,   -- [團隊] 真言術：壁 / Power Word: Barrier（區域觸發，增益為 81782）
     [47788] = true,      -- [輔助] 守護聖靈 / Guardian Spirit
     [33206] = true,      -- [輔助] 痛苦鎮壓 / Pain Suppression
     [10060] = true,      -- [輔助] 注入能量 / Power Infusion
@@ -369,6 +393,7 @@ C.RaidWhiteList = {
     [1966] = true,       -- [個人] 佯攻 / Feint
     -- [185311] = true,  -- [個人] 赤紅藥瓶 / Crimson Vial
     [45182] = true,      -- [個人] 死亡謊言（觸發減傷）/ Cheating Death
+    -- [31230] = true,   -- [個人] 死亡謊言 / Cheat Death（被動觸發，減傷增益為 45182）
     [2983] = true,       -- [輔助] 疾跑 / Sprint
     [1784] = true,       -- [輔助] 潛行 / Stealth
     [36554] = true,      -- [輔助] 暗影閃現 / Shadowstep
@@ -380,11 +405,15 @@ C.RaidWhiteList = {
 
     [108271] = true,     -- [個人] 星界轉移 / Astral Shift
     [260881] = true,     -- [個人] 幽靈狼 / Spirit Wolf
+    -- [381755] = true,  -- [個人] 原初連結 / Primordial Bond
     [325174] = true,     -- [團隊] 靈魂連結圖騰 / Spirit Link Totem
+    -- [98008] = true,   -- [團隊] 靈魂連結圖騰 / Spirit Link Totem（召喚 ID，增益為 325174）
     [192082] = true,     -- [輔助] 疾風突進 / Wind Rush
     [79206] = true,      -- [輔助] 靈行者之賜 / Spiritwalker's Grace
     [58875] = true,      -- [輔助] 幽魂步伐 / Spirit Walk
     [2645] = true,       -- [輔助] 鬼魂之狼 / Ghost Wolf
+    -- [2825] = true,    -- [輔助] 嗜血術 / Bloodlust
+    -- [32182] = true,   -- [輔助] 英勇氣概 / Heroism
 
     -- Warlock
 
@@ -412,6 +441,7 @@ C.RaidWhiteList = {
     -- [202147] = true,  -- [個人] 重新振作 / Second Wind
     [12975] = true,      -- [個人] 破釜沉舟 / Last Stand
     [97463] = true,      -- [團隊] 振奮咆哮 / Rallying Cry
+    -- [97462] = true,   -- [團隊] 振奮咆哮 / Rallying Cry（施法 ID，增益為 97463）
     [202164] = true,     -- [輔助] 昂首闊步 / Bounding Stride
     [1244157] = true,    -- [輔助] 刺耳怒吼 / Piercing Howl
 
