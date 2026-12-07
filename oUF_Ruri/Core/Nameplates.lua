@@ -609,9 +609,14 @@ local function CreateNameplate_Number(self)
 	self.HealthText:SetHeight(healthTextHeight)
 	Health:SetHeight(healthHeight)
 
+	--[[ 舊版團隊標記合圖
 	local RaidIcon = self.Health:CreateTexture(nil, "OVERLAY")
 	RaidIcon:SetSize(24, 24)
 	RaidIcon:SetTexture(G.media.raidicon)
+	RaidIcon:SetPoint("RIGHT", self.Name, "LEFT", -2, 0)
+	self.RaidTargetIndicator = RaidIcon
+	]]
+	local RaidIcon = T.CreateRaidTargetIndicator(self.Health, 24)
 	RaidIcon:SetPoint("RIGHT", self.Name, "LEFT", -2, 0)
 	self.RaidTargetIndicator = RaidIcon
 
@@ -678,9 +683,14 @@ local function CreateNameplate_Bar(self)
 	self.Health.value = F.CreateText(self.Health, "OVERLAY", G.Font, G.NPNameFS, G.FontFlag, "RIGHT")
 	self.Health.value:SetPoint("BOTTOMRIGHT", self.Health, "TOPRIGHT", 0, -4)
 	-- 團隊標記
+	--[[ 舊版團隊標記合圖
 	local RaidIcon = Health:CreateTexture(nil, "OVERLAY")
 	RaidIcon:SetSize(28, 28)
 	RaidIcon:SetTexture(G.media.raidicon)
+	RaidIcon:SetPoint("RIGHT", self.Name, "LEFT", -2, 0)
+	self.RaidTargetIndicator = RaidIcon
+	]]
+	local RaidIcon = T.CreateRaidTargetIndicator(Health, 28)
 	RaidIcon:SetPoint("RIGHT", self.Name, "LEFT", -2, 0)
 	self.RaidTargetIndicator = RaidIcon
 
@@ -767,9 +777,14 @@ local function CreateNameplate_PlayerPlate(self, unit)
 	self.Power.PostUpdateColor = T.PostUpdateColor_MultiBGColor
 	
 	-- 團隊標記
+	--[[ 舊版團隊標記合圖
 	local RaidIcon = self:CreateTexture(nil, "OVERLAY")
 	RaidIcon:SetSize(28, 28)
 	RaidIcon:SetTexture(G.media.raidicon)
+	RaidIcon:SetPoint("RIGHT", self.Health, "LEFT", -4, -2)
+	self.RaidTargetIndicator = RaidIcon
+	]]
+	local RaidIcon = T.CreateRaidTargetIndicator(self, 28)
 	RaidIcon:SetPoint("RIGHT", self.Health, "LEFT", -4, -2)
 	self.RaidTargetIndicator = RaidIcon
 	

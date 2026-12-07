@@ -205,10 +205,15 @@ local function CreateGroupShared(self, unit, width, height, powerHeight, frequen
 	self.StringParent = StringParent
 
 	-- 團隊標記
+	--[[ 舊版團隊標記合圖
 	local RaidTarget = StringParent:CreateTexture(nil, "OVERLAY")
 	RaidTarget:SetSize(28, 28)
 	RaidTarget:SetPoint("TOPRIGHT", self.Health, -12, 12)
 	RaidTarget:SetTexture(G.media.raidicon)
+	self.RaidTargetIndicator = RaidTarget
+	]]
+	local RaidTarget = T.CreateRaidTargetIndicator(StringParent, 28, 20)
+	RaidTarget:SetPoint("TOPRIGHT", self.Health, -12, 12)
 	self.RaidTargetIndicator = RaidTarget
 	-- 領隊
 	local Leader = StringParent:CreateTexture(nil, "OVERLAY")

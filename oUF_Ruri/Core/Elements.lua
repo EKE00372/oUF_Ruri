@@ -17,6 +17,47 @@ local C_UnitAuras_GetPlayerAuraBySpellID = C_UnitAuras.GetPlayerAuraBySpellID
 -----------------    [[ General ]]    -----------------
 --===================================================--
 
+local function UpdateRaidTargetIndicator(self)
+	local indicator = self.RaidTargetIndicator
+	if indicator.PreUpdate then indicator:PreUpdate() end
+
+	local unit = self.__unit
+	local index = unit and GetRaidTargetIndex(unit)
+	if type(index) == "nil" then
+		indicator.Icon:SetText("")
+		indicator:Hide()
+	else
+		indicator.Icon:SetFormattedText(indicator.iconFormat, index)
+		indicator:Show()
+	end
+
+	if indicator.PostUpdate then return indicator:PostUpdate(index) end
+end
+
+T.CreateRaidTargetIndicator = function(parent, size, iconSize)
+	-- 12.2 起，secret 團隊標記編號不能交給 oUF 的合圖裁切函式。
+	if not hassecrettag then
+		local texture = parent:CreateTexture(nil, "OVERLAY")
+		texture:SetTexture(G.media.raidicon)
+		texture:SetSize(size, size)
+		return texture
+	end
+
+	local indicator = CreateFrame("Frame", nil, parent)
+	indicator:SetSize(size, size)
+	indicator:SetFrameLevel(parent:GetFrameLevel())
+	local icon = indicator:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+	icon:SetPoint("CENTER")
+	-- 給文字排版留空間，避免內嵌圖示被截成省略號。
+	icon:SetSize(size + 10, size + 10)
+	icon:SetWordWrap(false)
+	indicator.Icon = icon
+	iconSize = iconSize or (size - 2)
+	indicator.iconFormat = ("|TInterface\\TargetingFrame\\UI-RaidTargetingIcon_%%d.blp:%d:%d|t"):format(iconSize, iconSize)
+	indicator.Override = UpdateRaidTargetIndicator
+	return indicator
+end
+
 -- [[ 通用的 multiplier postupdate ]] -- 
 
 -- 建立著色背景與固定黑色底層

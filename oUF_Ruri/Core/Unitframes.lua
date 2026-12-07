@@ -150,10 +150,13 @@ local function CreateUnitShared(self, unit)
 	StringParent:SetFrameLevel(self:GetFrameLevel() + 8)
 	self.StringParent = StringParent
 	-- 團隊標記
+	--[[ 舊版團隊標記合圖
 	local RaidTarget = StringParent:CreateTexture(nil, "OVERLAY")
 	RaidTarget:SetSize(28, 28)
 	RaidTarget:SetTexture(G.media.raidicon)
 	self.RaidTargetIndicator = RaidTarget
+	]]
+	self.RaidTargetIndicator = T.CreateRaidTargetIndicator(StringParent, 28)
 
 	-- [[ 文本/TAGS ]] --
 	
@@ -520,9 +523,14 @@ local function CreateSFocusStyle(self, unit)
 	T.CreateSimpleFocusAuras(self)
 
 	-- 圖示和標記
+	--[[ 舊版團隊標記合圖
 	local RaidIcon = self:CreateTexture(nil, "OVERLAY")
 	RaidIcon:SetSize(28, 28)
 	RaidIcon:SetTexture(G.media.raidicon)
+	RaidIcon:SetPoint("LEFT", self.Name, "RIGHT", 0, 0)
+	self.RaidTargetIndicator = RaidIcon
+	]]
+	local RaidIcon = T.CreateRaidTargetIndicator(self, 28)
 	RaidIcon:SetPoint("LEFT", self.Name, "RIGHT", 0, 0)
 	self.RaidTargetIndicator = RaidIcon
 	
@@ -671,9 +679,14 @@ local function CreateSFoTStyle(self, unit)
 	T.CreateSimpleFoTAuras(self)
 	
 	-- 圖示和標記
+	--[[ 舊版團隊標記合圖
 	local RaidIcon = self:CreateTexture(nil, "OVERLAY")
 	RaidIcon:SetSize(24, 24)
 	RaidIcon:SetTexture(G.media.raidicon)
+	RaidIcon:SetPoint("RIGHT", self.HealthText, "LEFT", 0, 0)
+	self.RaidTargetIndicator = RaidIcon
+	]]
+	local RaidIcon = T.CreateRaidTargetIndicator(self, 24)
 	RaidIcon:SetPoint("RIGHT", self.HealthText, "LEFT", 0, 0)
 	self.RaidTargetIndicator = RaidIcon
 end
