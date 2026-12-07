@@ -367,7 +367,7 @@ oUF:AddElement("AuraPolarity", UpdateAuraPolarity, EnableAuraPolarity, DisableAu
 
 -- 玩家減益
 T.CreatePlayerDebuffs = function(self)
-	local Debuffs = self:CreateAuras({
+	local Debuffs = self:CreateAurasElement({
 		layout = self.mystyle == "VL" and VERTICAL or HORIZONTAL,
 		layoutLimit = C.PWidth,
 		initialAnchor = "BOTTOMLEFT",
@@ -406,7 +406,7 @@ T.CreateTargetFocusAuras = function(self)
 	local layoutLimit = vertical and self:GetHeight() or self:GetWidth()
 	local tooltipAnchor = vertical and "ANCHOR_BOTTOMLEFT" or "ANCHOR_TOPLEFT"
 
-	local Auras = self:CreateAuras({
+	local Auras = self:CreateAurasElement({
 		layout = vertical and VERTICAL or HORIZONTAL,
 		layoutLimit = layoutLimit,
 		initialAnchor = vertical and "BOTTOMRIGHT" or "BOTTOMLEFT",
@@ -463,7 +463,7 @@ T.CreateSimpleFocusAuras = function(self)
 	local totalFrameCount = maxFrameCount * 2
 	local layoutLimit = size * totalFrameCount + spacing * (totalFrameCount - 1) + groupSpacing
 
-	local Auras = self:CreateAuras({
+	local Auras = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = layoutLimit,
 		initialAnchor = "BOTTOMLEFT",
@@ -508,7 +508,7 @@ end
 
 -- 寵物橫式減益
 T.CreatePetDebuffs = function(self)
-	local Debuffs = self:CreateAuras({
+	local Debuffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = C.TOTWidth,
 		initialAnchor = "LEFT",
@@ -539,7 +539,7 @@ end
 
 -- 寵物直式減益
 T.CreateVPetDebuffs = function(self)
-	local Debuffs = self:CreateAuras({
+	local Debuffs = self:CreateAurasElement({
 		layout = VERTICAL,
 		layoutLimit = C.TOTWidth,
 		initialAnchor = "TOP",
@@ -575,7 +575,7 @@ T.CreateToTAuras = function(self)
 	local spacing = 5
 	local maxFrameCount = 2
 
-	local Auras = self:CreateAuras({
+	local Auras = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = size * maxFrameCount + spacing * (maxFrameCount - 1),
 		initialAnchor = "RIGHT",
@@ -617,7 +617,7 @@ T.CreateVToTAuras = function(self)
 	local spacing = 5
 	local maxFrameCount = 2
 
-	local Auras = self:CreateAuras({
+	local Auras = self:CreateAurasElement({
 		layout = VERTICAL,
 		layoutLimit = C.TOTWidth,
 		initialAnchor = "TOP",
@@ -662,7 +662,7 @@ T.CreateFoTAuras = function(self)
 	local initialAnchor = showAboveTarget and "BOTTOMLEFT" or "BOTTOMRIGHT"
 	local growthX = showAboveTarget and "RIGHT" or "LEFT"
 
-	local Auras = self:CreateAuras({
+	local Auras = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = size * maxFrameCount + spacing * (maxFrameCount - 1),
 		initialAnchor = initialAnchor,
@@ -709,7 +709,7 @@ T.CreateSimpleFoTAuras = function(self)
 	local maxFrameCount = 2
 	local layoutLimit = size * maxFrameCount + spacing * (maxFrameCount - 1)
 
-	local Auras = self:CreateAuras({
+	local Auras = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = layoutLimit,
 		initialAnchor = "RIGHT",
@@ -749,7 +749,7 @@ end
 T.CreateBossAuras = function(self)
 	local spacing = 5
 
-	local Debuffs = self:CreateAuras({
+	local Debuffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = C.BWidth,
 		initialAnchor = "LEFT",
@@ -779,7 +779,7 @@ T.CreateBossAuras = function(self)
 		})
 	end
 
-	local Buffs = self:CreateAuras({
+	local Buffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = C.BWidth,
 		initialAnchor = "RIGHT",
@@ -817,7 +817,7 @@ end
 T.CreateArenaAuras = function(self)
 	local spacing = 5
 
-	local Debuffs = self:CreateAuras({
+	local Debuffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = C.BWidth,
 		initialAnchor = "LEFT",
@@ -847,7 +847,7 @@ T.CreateArenaAuras = function(self)
 		})
 	end
 
-	local Buffs = self:CreateAuras({
+	local Buffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = C.BWidth,
 		initialAnchor = "RIGHT",
@@ -889,7 +889,7 @@ T.CreateRaidDebuffs = function(self)
 	local spacing = 4
 	local iconsPerLine = 3
 
-	local Debuffs = self:CreateAuras({
+	local Debuffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = (C.RaidAuraSize + 2) * iconsPerLine + spacing * (iconsPerLine - 1),
 		initialAnchor = "BOTTOMLEFT",
@@ -928,7 +928,7 @@ T.CreateRaidBuffs = function(self)
 	local spacing = 4
 	local iconsPerLine = 2
 
-	local Buffs = self:CreateAuras({
+	local Buffs = self:CreateAurasElement({
 		layout = HORIZONTAL,
 		layoutLimit = (C.RaidAuraSize + 2) * iconsPerLine + spacing * (iconsPerLine - 1),
 		initialAnchor = "BOTTOMRIGHT",
@@ -1004,7 +1004,7 @@ T.PrewarmNameplateAuras = function()
 end
 
 T.CreateNameplateAuras = function(self)
-	local Auras = self:CreatePrewarmAuras(NAMEPLATE_AURA_OPTIONS)
+	local Auras = self:CreatePrewarmAurasElement(NAMEPLATE_AURA_OPTIONS)
 	self.Auras = Auras
 	return Auras
 end
