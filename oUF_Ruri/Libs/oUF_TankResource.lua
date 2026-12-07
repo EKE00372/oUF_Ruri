@@ -2,11 +2,11 @@
 	## Element
 
 	TankResource - 用於顯示坦克二層減傷技能充能的三個 StatusBar。
-	前兩條直接接收 currentCharges；第三條使用 DurationObject 顯示下一層充能進度。
+	前兩格共用 BoxPair 字形遮罩顯示充能，第三條使用 DurationObject 顯示下一層充能進度。
 
 	## Sub-Widgets
 
-	[1], [2] - 充能顯示。currentCharges 可能是 secret value，只能直接交給 StatusBar:SetValue()。
+	[1], [2] - 固定填滿的 StatusBar。各格的 .chargeMask 接收同一份充能文字，壓暗未充能的格子。
 	[3] / .rechargeBar - 下一層充能進度條，使用 C_Spell.GetSpellChargeDuration()。
 	.Time - 可選的充能倒數 FontString，.binding 由 layout 配置為 DurationTextBinding。
 	.bg - 跟隨 StatusBar 顏色的背景材質，可設定 .multiplier，預設為 1。
@@ -66,6 +66,7 @@ local C_Spell_GetSpellChargeDuration = C_Spell.GetSpellChargeDuration
 local C_Spell_GetOverrideSpell = C_Spell.GetOverrideSpell
 local C_SpellBook_IsSpellKnownOrInSpellBook = C_SpellBook.IsSpellKnownOrInSpellBook
 local C_SpecializationInfo_GetSpecialization = C_SpecializationInfo.GetSpecialization
+local FloorToNearestString = C_StringUtil.FloorToNearestString
 
 local STATE = {}
 local TankResourceEnable, TankResourceDisable
@@ -138,6 +139,44 @@ local function ColorPath(self, ...)
 	return (self.TankResource.UpdateColor or UpdateColor)(self, ...)
 end
 
+-- BoxPair 的 0 兩半全暗，1 只有右半暗。橫式與直式都由第一格取左半、第二格取右半。
+local function CreateChargeMask(bar, index)
+	local clip = CreateFrame('Frame', nil, bar)
+	clip:SetClipsChildren(true)
+
+	local canvas = CreateFrame('Frame', nil, clip)
+	canvas:SetSize(384, 192)
+	canvas:SetPoint('CENTER', clip, 'CENTER', index == 1 and 48 or -48, 0)
+
+	local mask = canvas:CreateFontString(nil, 'OVERLAY')
+	local file = ns[3].MediaFolder .. 'BoxPair.ttf'
+	if not mask:SetFont(file, 96, '') then
+		-- 冷啟動時先附加 FontObject，再載入本機字型並重試。
+		local font = CreateFont('oUF_RuriTankBox' .. index)
+		mask:SetFontObject(font)
+		font:SetFont(file, 96, '')
+		mask:SetFont(file, 96, '')
+	end
+	mask:SetAllPoints()
+	mask:SetJustifyH('CENTER')
+	mask:SetJustifyV('MIDDLE')
+	mask:SetWordWrap(false)
+	mask:SetTextColor(0, 0, 0, 1 - (bar.bg and bar.bg.multiplier or .3))
+	mask.clip = clip
+	bar.chargeMask = mask
+end
+
+local function PositionChargeMasks(self)
+	-- 裁切框向右平移半個實體像素，避免暗格右緣露出亮線。
+	local dx = .5 * PixelUtil.GetPixelToUIUnitFactor() / self:GetEffectiveScale()
+	for i = 1, 2 do
+		local bar = self.TankResource[i]
+		local clip = bar.chargeMask.clip
+		clip:SetPoint('TOPLEFT', bar, 'TOPLEFT', dx, 0)
+		clip:SetPoint('BOTTOMRIGHT', bar, 'BOTTOMRIGHT', dx, 0)
+	end
+end
+
 -- 使用 DurationObject 將充能進度交給原生 StatusBar 計算
 local function UpdateRechargeBar(element, spell)
 	local bar = element.__rechargeBar
@@ -182,19 +221,19 @@ local function Update(self, event, unit)
 		return
 	end
 
-	-- currentCharges 可能是 secret value，maxCharges 在 12.1 是公開的
-	local secretCurrentCharges = chargesInfo.currentCharges
+	-- 12.2 的 secret currentCharges 沒有 Quantity 標記。只交給原生文字 API，
+	-- 兩格各自裁切同一字形，僅用公開的 maxCharges 判斷格數。
+	local digits = FloorToNearestString(chargesInfo.currentCharges)
 	local maxCharges = chargesInfo.maxCharges
 	local oldMax = state.max
 
 	for i = 1, 2 do
 		local bar = element[i]
 		if i <= maxCharges then
+			bar.chargeMask:SetText(digits)
 			bar:Show()
-			bar:SetValue(secretCurrentCharges)
 		else
 			bar:Hide()
-			bar:SetValue(0)
 		end
 	end
 
@@ -288,6 +327,9 @@ do
 
 		self:RegisterEvent('SPELL_UPDATE_COOLDOWN', SpellUpdatePath, true)
 		self:RegisterEvent('SPELL_UPDATE_CHARGES', SpellUpdatePath, true)
+		self:RegisterEvent('UI_SCALE_CHANGED', PositionChargeMasks, true)
+		self:RegisterEvent('DISPLAY_SIZE_CHANGED', PositionChargeMasks, true)
+		PositionChargeMasks(self)
 
 		state.enabled = true
 
@@ -301,6 +343,8 @@ do
 
 		self:UnregisterEvent('SPELL_UPDATE_COOLDOWN', SpellUpdatePath)
 		self:UnregisterEvent('SPELL_UPDATE_CHARGES', SpellUpdatePath)
+		self:UnregisterEvent('UI_SCALE_CHANGED', PositionChargeMasks)
+		self:UnregisterEvent('DISPLAY_SIZE_CHANGED', PositionChargeMasks)
 
 		if element.Time then
 			element.Time.binding:SetEnabled(false)
@@ -347,10 +391,10 @@ local function Enable(self, unit)
 				bar:SetStatusBarTexture([[Interface\TargetingFrame\UI-StatusBar]])
 			end
 
+			bar:SetMinMaxValues(0, 1)
 			if i <= 2 then
-				bar:SetMinMaxValues(i - 1, i)
-			else
-				bar:SetMinMaxValues(0, 1)
+				bar:SetValue(1)
+				if not bar.chargeMask then CreateChargeMask(bar, i) end
 			end
 		end
 
